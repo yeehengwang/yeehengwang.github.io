@@ -1,13 +1,13 @@
 :root {
-  --bg: #f6f3ee;
-  --ink: #1c2430;
-  --muted: #5b6573;
-  --card: #fffdf9;
-  --line: #e2d8cc;
-  --accent: #0f5c6b;
-  --accent-2: #b4532a;
-  --chip: #e7f1f3;
-  --shadow: 0 10px 30px rgba(28, 36, 48, 0.06);
+  --bg: #f3f6f7;
+  --ink: #18232d;
+  --muted: #5a6673;
+  --card: #ffffff;
+  --line: #d7e0e4;
+  --accent: #0d5c63;
+  --accent-2: #9a4b24;
+  --soft: #e8f1f2;
+  --shadow: 0 8px 24px rgba(24, 35, 45, 0.05);
 }
 
 * { box-sizing: border-box; }
@@ -15,9 +15,13 @@ html { scroll-behavior: smooth; }
 body {
   margin: 0;
   color: var(--ink);
-  background: var(--bg);
-  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Songti SC", serif;
+  background:
+    radial-gradient(1200px 420px at 12% -10%, #dff0f1 0%, transparent 55%),
+    radial-gradient(900px 380px at 90% 0%, #efe6dc 0%, transparent 50%),
+    var(--bg);
+  font-family: "Source Serif 4", "Iowan Old Style", "Palatino Linotype", Palatino, "Songti SC", serif;
   line-height: 1.65;
+  overflow-x: hidden;
 }
 a { color: var(--accent); }
 a:hover { color: var(--accent-2); }
@@ -26,69 +30,104 @@ img { max-width: 100%; height: auto; display: block; }
 .wrap { width: min(1080px, calc(100% - 32px)); margin: 0 auto; }
 
 header.hero {
-  padding: 36px 0 20px;
+  padding: 28px 0 18px;
   border-bottom: 1px solid var(--line);
-  background: linear-gradient(180deg, #fffdf9 0%, #f6f3ee 100%);
+  background: linear-gradient(180deg, rgba(255,255,255,0.88) 0%, rgba(243,246,247,0.55) 100%);
 }
 .kicker {
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   color: var(--accent);
   font-family: "Avenir Next", "Segoe UI", sans-serif;
 }
-h1 { font-size: clamp(2rem, 4vw, 3.1rem); line-height: 1.15; margin: 10px 0 8px; }
-.subtitle { font-size: 1.25rem; color: #314154; margin: 0 0 8px; }
-.tagline { color: var(--muted); margin: 0 0 18px; }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
-.chip {
-  background: var(--chip);
-  color: #164854;
-  border-radius: 999px;
-  padding: 4px 10px;
-  font-size: 0.86rem;
+h1 {
+  font-size: clamp(1.85rem, 3.6vw, 2.7rem);
+  line-height: 1.18;
+  margin: 8px 0 8px;
+  max-width: 18ch;
+}
+.subtitle {
+  font-size: 1.12rem;
+  color: #314154;
+  margin: 0 0 6px;
+  max-width: 46rem;
+}
+.tagline {
+  color: var(--muted);
+  margin: 0 0 10px;
+  max-width: 46rem;
+}
+.authors {
+  margin: 0 0 14px;
+  color: #3b4856;
+  font-size: 0.98rem;
   font-family: "Avenir Next", "Segoe UI", sans-serif;
 }
 nav.toc {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px 16px;
+  gap: 8px 14px;
   font-family: "Avenir Next", "Segoe UI", sans-serif;
-  font-size: 0.95rem;
+  font-size: 0.92rem;
 }
 nav.toc a { text-decoration: none; }
 
-section { padding: 42px 0 8px; }
-h2 { font-size: 1.7rem; margin: 0 0 14px; }
-h3 { font-size: 1.2rem; margin: 22px 0 8px; }
-p, li { font-size: 1.02rem; }
-.lead { font-size: 1.08rem; }
+section { padding: 36px 0 8px; }
+h2 { font-size: 1.55rem; margin: 0 0 12px; }
+h3 { font-size: 1.15rem; margin: 20px 0 8px; }
+p, li { font-size: 1.01rem; }
+.lead { font-size: 1.06rem; }
 
 .cards {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-  margin-top: 22px;
+  gap: 14px;
+  margin-top: 20px;
 }
-.card, .panel, table, .formula, .faq details {
+.card, .panel, table, .formula, .faq details, .bibtex {
   background: var(--card);
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: 12px;
   box-shadow: var(--shadow);
 }
-.card { padding: 18px; }
+.card { padding: 16px; }
 .card h3 { margin-top: 0; }
-.card .meta { color: var(--muted); font-size: 0.92rem; }
+.card .meta { color: var(--muted); font-size: 0.9rem; margin: 0 0 4px; }
+.card .venue {
+  margin: 0 0 10px;
+  font-size: 0.88rem;
+  color: #3f5161;
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+}
 .links { display: flex; gap: 12px; flex-wrap: wrap; font-family: "Avenir Next", "Segoe UI", sans-serif; }
 
 .figure {
-  margin: 18px 0;
-  padding: 16px;
+  margin: 16px 0;
+  padding: 14px;
   background: var(--card);
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: 12px;
 }
-.figure figcaption { color: var(--muted); margin-top: 10px; font-size: 0.95rem; }
+.figure-title {
+  margin: 0 0 10px;
+  font-size: 1rem;
+  font-weight: 650;
+  color: #243341;
+}
+.figure figcaption { color: var(--muted); margin-top: 10px; font-size: 0.94rem; }
+.figure-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  margin: 0 -2px;
+  padding-bottom: 4px;
+}
+.figure-scroll img {
+  max-width: none;
+  width: max(100%, 720px);
+  height: auto;
+}
 .flow {
   display: grid;
   gap: 10px;
@@ -97,31 +136,55 @@ p, li { font-size: 1.02rem; }
 .flow-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .box {
   border: 1px solid #c9d7db;
-  background: #f3f8f9;
+  background: var(--soft);
   border-radius: 10px;
   padding: 12px;
   text-align: center;
 }
-.box.alt { background: #f8efe9; border-color: #e4cfc3; }
+.box.alt { background: #f7eee8; border-color: #e4cfc3; }
 .arrow { text-align: center; color: var(--muted); }
 
-table { width: 100%; border-collapse: collapse; overflow: hidden; margin: 14px 0 8px; }
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 14px 0 8px;
+}
+table {
+  width: 100%;
+  min-width: 520px;
+  border-collapse: collapse;
+  margin: 0;
+}
 th, td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
 th { background: #eef4f5; font-family: "Avenir Next", "Segoe UI", sans-serif; font-size: 0.9rem; }
 td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 .note { color: var(--muted); font-size: 0.92rem; }
 
 .formula {
-  padding: 16px 18px;
+  padding: 14px 16px;
   margin: 14px 0;
-  font-family: "Iowan Old Style", Palatino, serif;
 }
-.formula code { font-size: 1.05rem; }
+.formula code { font-size: 1.02rem; }
+
+.bibtex {
+  margin: 12px 0;
+  padding: 12px 14px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.bibtex pre {
+  margin: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  white-space: pre;
+}
 
 .faq details { padding: 12px 16px; margin: 10px 0; }
 .faq summary { cursor: pointer; font-weight: 600; }
 .zh {
-  background: #fff;
+  background: rgba(255,255,255,0.72);
   border-top: 1px solid var(--line);
   margin-top: 36px;
   padding: 28px 0 48px;
@@ -134,5 +197,14 @@ footer {
 
 @media (max-width: 860px) {
   .cards, .flow-row { grid-template-columns: 1fr; }
-  h1 { font-size: 2rem; }
+  h1 { font-size: 1.85rem; max-width: none; }
+  header.hero { padding: 22px 0 14px; }
+  .figure-scroll img { width: max(100%, 640px); }
+}
+
+@media (min-width: 900px) {
+  .figure-scroll img {
+    width: 100%;
+    max-width: 100%;
+  }
 }
