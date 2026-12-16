@@ -6,6 +6,18 @@
   <title>Point-Cloud-Assisted Wireless Physical Field Learning | Gaussian Scatterers and Multimodal Radio Fields</title>
   <meta name="description" content="Research on learning effective wireless scatterers from dense LiDAR point clouds and sparse radio measurements. Explore multimodal neural radio fields, wireless 3D Gaussian Splatting, sparse representation and physical field learning through MM-LSCM, RadSplatter, RadCloudSplat and PC-TGS.">
   <link rel="canonical" href="https://yeehengwang.github.io/Point-Cloud-Radio-Fields/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Point-Cloud-Assisted Wireless Physical Field Learning">
+  <meta property="og:description" content="Unified overview of MM-LSCM, RadCloudSplat / RadSplatter, and PC-TGS: multimodal neural radio fields and Gaussian scatterer learning from dense LiDAR point clouds.">
+  <meta property="og:url" content="https://yeehengwang.github.io/Point-Cloud-Radio-Fields/">
+  <meta property="og:image" content="https://yeehengwang.github.io/Point-Cloud-Radio-Fields/assets/radcloudsplat-arch.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Point-Cloud-Assisted Wireless Physical Field Learning">
+  <meta name="twitter:description" content="From dense environmental point clouds to effective wireless scatterers — MM-LSCM, RadCloudSplat, PC-TGS.">
+  <meta name="twitter:image" content="https://yeehengwang.github.io/Point-Cloud-Radio-Fields/assets/radcloudsplat-arch.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,650;8..60,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -15,14 +27,25 @@
       <h1>Point-Cloud-Assisted Wireless Physical Field Learning</h1>
       <p class="subtitle">Multimodal Neural Radio Fields and Gaussian Scatterer Representations</p>
       <p class="tagline">Beyond Initialization: From Dense Environmental Point Clouds to Effective Wireless Scatterers</p>
-      <p class="authors">Yiheng Wang · Ye Xue · Tsung-Hui Chang · and collaborators · Sun Yat-sen University / CUHK-Shenzhen / SRIBD</p>
+      <p class="authors">
+        <a href="https://yeehengwang.github.io/">Yiheng Wang</a>,
+        <a href="https://yokoxue.github.io/">Ye Xue</a>,
+        <a href="https://myweb.cuhk.edu.cn/changtsunghui/Home">Tsung-Hui Chang</a>,
+        and collaborators
+      </p>
+      <p class="affiliations">Sun Yat-sen University · The Chinese University of Hong Kong, Shenzhen · SRIBD</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#publications">Papers</a>
+        <a class="btn btn-ghost" href="#code">Code</a>
+        <a class="btn btn-ghost" href="https://yeehengwang.github.io/">Homepage</a>
+        <a class="btn btn-ghost" href="#overview">Overview</a>
+      </div>
       <nav class="toc" aria-label="Page sections">
         <a href="#overview">Overview</a>
         <a href="#original-contributions">Contributions</a>
         <a href="#beyond-initialization">Beyond Initialization</a>
-        <a href="#sparse-representation">Sparse Representation</a>
         <a href="#publications">Publications</a>
-        <a href="#code">Code</a>
+        <a href="#code">Code &amp; BibTeX</a>
         <a href="#faq">FAQ</a>
       </nav>
     </div>
@@ -32,36 +55,12 @@
     <section id="overview">
       <div class="wrap">
         <h2>Research Overview</h2>
-        <p class="lead">We investigate how dense environmental point clouds and sparse radio measurements can be jointly utilized to learn wireless physical fields.</p>
-        <p>A central question in our research is how to discover propagation-relevant components from dense geometric observations, rather than treating every point in the physical environment as equally important.</p>
-        <p>Our research explores environmental point clouds as an independent sensing modality for wireless field learning, incorporating geometric information into the learning process beyond conventional spatial initialization.</p>
-        <p>We investigate two complementary representations:</p>
-        <ul>
-          <li id="multimodal-radio-fields"><strong>Multimodal Neural Radio Fields:</strong> Integrating LiDAR-derived geometric features, depth supervision and radio measurements through self-supervised neural radio field learning.</li>
-          <li><strong>Explicit Gaussian Scatterer Representations:</strong> Learning effective wireless scatterers from dense environmental point clouds and representing them using 3D Gaussian primitives.</li>
+        <p class="lead center-text">We investigate how dense environmental point clouds and sparse radio measurements can be jointly utilized to learn wireless physical fields — discovering propagation-relevant components rather than treating every geometric point as equally important.</p>
+        <p class="prose-narrow">Environmental point clouds enter the learning process as an independent sensing modality, beyond conventional spatial initialization. Two complementary representations are studied:</p>
+        <ul class="prose-narrow">
+          <li id="multimodal-radio-fields"><strong>Multimodal Neural Radio Fields:</strong> LiDAR-derived geometric features, depth supervision and radio measurements through self-supervised neural radio field learning.</li>
+          <li><strong>Explicit Gaussian Scatterer Representations:</strong> Effective wireless scatterers learned from dense point clouds and represented with 3D Gaussian primitives.</li>
         </ul>
-        <p>Our broader research objective is to connect <strong>Sparse Representation</strong> and <strong>Physical Field Learning</strong> through the discovery of compact, propagation-relevant representations from multimodal observations.</p>
-
-        <div class="cards">
-          <article class="card">
-            <h3>MM-LSCM</h3>
-            <p class="meta">Multimodal Neural Radio Fields · APS Reconstruction</p>
-            <p class="venue">IEEE Globecom Workshops 2025</p>
-            <p class="links"><a href="https://arxiv.org/abs/2508.06054">Paper</a> <a href="https://github.com/yeehengwang/MM-LSCM">Code</a> <a href="https://yeehengwang.github.io/MM-LSCM/">Project</a></p>
-          </article>
-          <article class="card">
-            <h3>RadSplatter / RadCloudSplat</h3>
-            <p class="meta">Gaussian Scatterer Learning · Radiomap Extrapolation</p>
-            <p class="venue">IEEE INFOCOM 2026 · Preprint Feb. 2025</p>
-            <p class="links"><a href="https://arxiv.org/abs/2502.12686">Paper</a> <a href="https://github.com/yeehengwang/RadCloudSplat">Code</a> <a href="https://yeehengwang.github.io/RadCloudSplat/">Project</a></p>
-          </article>
-          <article class="card">
-            <h3>PC-TGS</h3>
-            <p class="meta">Angular-Domain Gaussian Splatting · APS Extrapolation</p>
-            <p class="venue">IEEE Transactions on Wireless Communications, 2026</p>
-            <p class="links"><a href="https://arxiv.org/abs/2606.18734">Paper</a> <a href="https://github.com/yeehengwang/PC-TGS">Code</a> <a href="https://yeehengwang.github.io/PC-TGS/">Project</a></p>
-          </article>
-        </div>
 
         <figure class="figure">
           <p class="figure-title">From Dense Point Clouds to Compact and Predictive Wireless Field Representations</p>
@@ -78,9 +77,42 @@
               <div class="box alt">Explicit Field Representation<br>Effective Gaussian Scatterers<br>RadCloudSplat: Radio Map Extrapolation<br>PC-TGS: APS Extrapolation</div>
             </div>
           </div>
-          <figcaption>Dense geometric observations describe the environment, while radio measurements reveal its propagation characteristics. The original environment geometry is dense, while an effective wireless representation can be compact.</figcaption>
+          <figcaption>Dense geometric observations describe the environment; radio measurements reveal propagation. Effective wireless representations can be compact even when the original geometry is dense.</figcaption>
         </figure>
-        <p class="note">MM-LSCM is an implicit wireless physical field representation. RadCloudSplat and PC-TGS are explicit Gaussian scatterer representations. The diagram shows technical relationships, not publication order.</p>
+        <p class="note">MM-LSCM is an implicit field; RadCloudSplat and PC-TGS are explicit Gaussian scatterer representations. The diagram shows technical relationships, not publication order.</p>
+
+        <div class="cards">
+          <article class="card">
+            <h3>MM-LSCM</h3>
+            <p class="meta">Multimodal Neural Radio Fields · APS Reconstruction</p>
+            <p class="venue">IEEE Globecom Workshops 2025</p>
+            <div class="links">
+              <a class="btn btn-primary" href="https://arxiv.org/abs/2508.06054">Paper</a>
+              <a class="btn btn-ghost" href="https://github.com/yeehengwang/MM-LSCM">Code</a>
+              <a class="btn btn-ghost" href="https://yeehengwang.github.io/MM-LSCM/">Project</a>
+            </div>
+          </article>
+          <article class="card">
+            <h3>RadSplatter / RadCloudSplat</h3>
+            <p class="meta">Gaussian Scatterer Learning · Radiomap Extrapolation</p>
+            <p class="venue">IEEE INFOCOM 2026 · Preprint Feb. 2025</p>
+            <div class="links">
+              <a class="btn btn-primary" href="https://arxiv.org/abs/2502.12686">Paper</a>
+              <a class="btn btn-ghost" href="https://github.com/yeehengwang/RadCloudSplat">Code</a>
+              <a class="btn btn-ghost" href="https://yeehengwang.github.io/RadCloudSplat/">Project</a>
+            </div>
+          </article>
+          <article class="card">
+            <h3>PC-TGS</h3>
+            <p class="meta">Angular-Domain Gaussian Splatting · APS Extrapolation</p>
+            <p class="venue">IEEE Transactions on Wireless Communications, 2026</p>
+            <div class="links">
+              <a class="btn btn-primary" href="https://arxiv.org/abs/2606.18734">Paper</a>
+              <a class="btn btn-ghost" href="https://github.com/yeehengwang/PC-TGS">Code</a>
+              <a class="btn btn-ghost" href="https://yeehengwang.github.io/PC-TGS/">Project</a>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -269,19 +301,35 @@
         <p><strong>Multi-Modal Neural Radio Radiance Field for Localized Statistical Channel Modelling</strong></p>
         <p>Yiheng Wang, Shutao Zhang, Ye Xue, Tsung-Hui Chang. IEEE Globecom Workshops 2025.</p>
         <p>MM-LSCM investigates how environmental LiDAR point clouds can be integrated with wireless measurements as complementary sensing modalities for neural radio field learning. The framework incorporates point-cloud-derived geometric information and beam-wise RSRP observations through a dual-branch neural radio radiance field and self-supervised volume rendering. Environmental geometry contributes to both spatial representation and depth supervision, enabling angular power spectrum reconstruction without requiring ground-truth APS labels.</p>
-        <p class="links"><a href="https://arxiv.org/abs/2508.06054">arXiv:2508.06054</a> <a href="https://doi.org/10.1109/gcwkshps68340.2025.11591021">IEEE DOI</a> <a href="https://yeehengwang.github.io/MM-LSCM/">Project page</a></p>
+        <p class="links cta-row start">
+          <a class="btn btn-primary" href="https://arxiv.org/abs/2508.06054">arXiv</a>
+          <a class="btn btn-ghost" href="https://doi.org/10.1109/gcwkshps68340.2025.11591021">IEEE DOI</a>
+          <a class="btn btn-ghost" href="https://yeehengwang.github.io/MM-LSCM/">Project</a>
+          <a class="btn btn-ghost" href="https://github.com/yeehengwang/MM-LSCM">Code</a>
+        </p>
 
         <h3>RadSplatter / RadCloudSplat: Learning Effective Gaussian Scatterers from Dense Point Clouds</h3>
         <p><strong>RadCloudSplat: Scatterer-Driven 3D Gaussian Splatting with Point-Cloud Priors for Radiomap Extrapolation</strong></p>
         <p>Yiheng Wang, Ye Xue, Shutao Zhang, Hongmiao Fan, Tsung-Hui Chang. IEEE INFOCOM 2026. Originally released as RadSplatter on February 18, 2025.</p>
         <p>RadCloudSplat investigates how effective wireless scatterers can be learned from dense and noisy environmental point clouds using sparse radio measurements. The framework explicitly represents environmental scatterers using 3D Gaussian primitives and introduces Relaxed-Mean reparameterization to learn scatterer locations from point-cloud geometry, rather than using environmental point clouds only for spatial initialization.</p>
-        <p class="links"><a href="https://arxiv.org/abs/2502.12686v1">Original preprint v1</a> <a href="https://arxiv.org/abs/2502.12686">Latest arXiv</a> <a href="https://doi.org/10.1109/infocom59046.2026.11571385">IEEE DOI</a> <a href="https://yeehengwang.github.io/RadCloudSplat/">Project page</a></p>
+        <p class="links cta-row start">
+          <a class="btn btn-primary" href="https://arxiv.org/abs/2502.12686">arXiv</a>
+          <a class="btn btn-ghost" href="https://arxiv.org/abs/2502.12686v1">v1 Preprint</a>
+          <a class="btn btn-ghost" href="https://doi.org/10.1109/infocom59046.2026.11571385">IEEE DOI</a>
+          <a class="btn btn-ghost" href="https://yeehengwang.github.io/RadCloudSplat/">Project</a>
+          <a class="btn btn-ghost" href="https://github.com/yeehengwang/RadCloudSplat">Code</a>
+        </p>
 
         <h3>PC-TGS: Gaussian Scatterer Learning for Angular-Domain Channel Prediction</h3>
         <p><strong>Point-Cloud-Assistant Localized Statistical Channel Prediction by Tangent Gaussian Splatting</strong></p>
         <p>Ye Xue, Yiheng Wang, Xinhua Shao, Qi Yan, Shutao Zhang, Tsung-Hui Chang. IEEE Transactions on Wireless Communications, 2026.</p>
         <p>PC-TGS investigates how point-cloud-assisted Gaussian scatterer representations can support angular-domain statistical channel prediction at unmeasured outdoor locations. Environmental scatterers are represented as anisotropic 3D Gaussians whose positions are initialized and refined through point-cloud-based Relaxed-Mean reparameterization. Tangent-plane projection and depth-aware electromagnetic splatting enable the prediction of angular power spectra from sparse radio measurements and dense environmental geometry.</p>
-        <p class="links"><a href="https://arxiv.org/abs/2606.18734">arXiv:2606.18734</a> <a href="https://doi.org/10.1109/TWC.2026.3696997">IEEE DOI</a> <a href="https://yeehengwang.github.io/PC-TGS/">Project page</a></p>
+        <p class="links cta-row start">
+          <a class="btn btn-primary" href="https://arxiv.org/abs/2606.18734">arXiv</a>
+          <a class="btn btn-ghost" href="https://doi.org/10.1109/TWC.2026.3696997">IEEE DOI</a>
+          <a class="btn btn-ghost" href="https://yeehengwang.github.io/PC-TGS/">Project</a>
+          <a class="btn btn-ghost" href="https://github.com/yeehengwang/PC-TGS">Code</a>
+        </p>
 
         <h3>Research Overview Comparison</h3>
         <div class="table-wrap">
@@ -324,13 +372,19 @@
     <section id="code">
       <div class="wrap">
         <h2>Open-Source Implementations</h2>
-        <ul>
-          <li>MM-LSCM: <a href="https://github.com/yeehengwang/MM-LSCM">github.com/yeehengwang/MM-LSCM</a></li>
-          <li>RadCloudSplat, formerly RadSplatter: <a href="https://github.com/yeehengwang/RadCloudSplat">github.com/yeehengwang/RadCloudSplat</a></li>
-          <li>PC-TGS: <a href="https://github.com/yeehengwang/PC-TGS">github.com/yeehengwang/PC-TGS</a>. The earlier address <a href="https://github.com/chenjiadie/PC-TGS">github.com/chenjiadie/PC-TGS</a> currently redirects to the same repository. The working project page is <a href="https://yeehengwang.github.io/PC-TGS/">yeehengwang.github.io/PC-TGS/</a>.</li>
-        </ul>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://github.com/yeehengwang/MM-LSCM">MM-LSCM Code</a>
+          <a class="btn btn-primary" href="https://github.com/yeehengwang/RadCloudSplat">RadCloudSplat Code</a>
+          <a class="btn btn-primary" href="https://github.com/yeehengwang/PC-TGS">PC-TGS Code</a>
+        </div>
+        <p class="note">RadCloudSplat was originally released as RadSplatter. The earlier PC-TGS address <a href="https://github.com/chenjiadie/PC-TGS">github.com/chenjiadie/PC-TGS</a> redirects to the same repository. Project pages: <a href="https://yeehengwang.github.io/MM-LSCM/">MM-LSCM</a>, <a href="https://yeehengwang.github.io/RadCloudSplat/">RadCloudSplat</a>, <a href="https://yeehengwang.github.io/PC-TGS/">PC-TGS</a>.</p>
         <h3>BibTeX</h3>
-        <div class="bibtex"><pre>@inproceedings{wang2025multi,
+        <div class="bib-block">
+          <div class="bib-head">
+            <h3>MM-LSCM</h3>
+            <button type="button" class="copy-btn" data-copy-target="bib-mmlscm">Copy</button>
+          </div>
+          <div class="bibtex"><pre id="bib-mmlscm">@inproceedings{wang2025multi,
   title={Multi-modal neural radio radiance field for localized statistical channel modelling},
   author={Wang, Yiheng and Zhang, Shutao and Xue, Ye and Chang, Tsung-Hui},
   booktitle={2025 IEEE Globecom Workshops (GC Wkshps)},
@@ -338,14 +392,26 @@
   year={2025},
   organization={IEEE}
 }</pre></div>
-        <div class="bibtex"><pre>@inproceedings{wang2026radcloudsplat,
+        </div>
+        <div class="bib-block">
+          <div class="bib-head">
+            <h3>RadCloudSplat</h3>
+            <button type="button" class="copy-btn" data-copy-target="bib-radcloudsplat">Copy</button>
+          </div>
+          <div class="bibtex"><pre id="bib-radcloudsplat">@inproceedings{wang2026radcloudsplat,
   title={RadCloudSplat: Scatterer-Driven 3D Gaussian Splatting with Point-Cloud Priors for Radiomap Extrapolation},
   author={Wang, Yiheng and Xue, Ye and Zhang, Shutao and Fan, Hongmiao and Chang, Tsung-Hui},
   booktitle={IEEE INFOCOM 2026-IEEE Conference on Computer Communications},
   year={2026},
   organization={IEEE}
 }</pre></div>
-        <div class="bibtex"><pre>@article{xue2026point,
+        </div>
+        <div class="bib-block">
+          <div class="bib-head">
+            <h3>PC-TGS</h3>
+            <button type="button" class="copy-btn" data-copy-target="bib-pctgs">Copy</button>
+          </div>
+          <div class="bibtex"><pre id="bib-pctgs">@article{xue2026point,
   title={Point-Cloud-Assistant Localized Statistical Channel Prediction by Tangent Gaussian Splatting},
   author={Xue, Ye and Wang, Yiheng and Shao, Xinhua and Yan, Qi and Zhang, Shutao and Chang, Tsung-Hui},
   journal={IEEE Transactions on Wireless Communications},
@@ -354,6 +420,7 @@
   year={2026},
   doi={10.1109/TWC.2026.3696997}
 }</pre></div>
+        </div>
       </div>
     </section>
 
@@ -434,9 +501,16 @@
 
   <footer>
     <div class="wrap">
-      Unified overview of MM-LSCM, RadSplatter / RadCloudSplat, and PC-TGS.
-      Personal homepage: <a href="https://yeehengwang.github.io/">Yiheng Wang</a>.
+      <p>Unified overview of MM-LSCM, RadSplatter / RadCloudSplat, and PC-TGS.</p>
+      <p>
+        <a href="https://yeehengwang.github.io/">Yiheng Wang</a> ·
+        <a href="https://github.com/yeehengwang/MM-LSCM">MM-LSCM</a> ·
+        <a href="https://github.com/yeehengwang/RadCloudSplat">RadCloudSplat</a> ·
+        <a href="https://github.com/yeehengwang/PC-TGS">PC-TGS</a>
+      </p>
+      <p>Page design inspired by academic project pages such as Nerfies and 3D Gaussian Splatting.</p>
     </div>
   </footer>
+  <script src="site.js" defer></script>
 </body>
 </html>
