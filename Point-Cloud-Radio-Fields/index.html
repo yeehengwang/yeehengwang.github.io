@@ -15,7 +15,7 @@
       <h1>Point-Cloud-Assisted Wireless Physical Field Learning</h1>
       <p class="subtitle">Multimodal Neural Radio Fields and Gaussian Scatterer Representations</p>
       <p class="tagline">Beyond Initialization: From Dense Environmental Point Clouds to Effective Wireless Scatterers</p>
-      <p class="authors">Yiheng Wang · Ye Xue · Tsung-Hui Chang · and collaborators · 中山大学 / CUHK-Shenzhen / SRIBD</p>
+      <p class="authors">Yiheng Wang · Ye Xue · Tsung-Hui Chang · and collaborators · Sun Yat-sen University / CUHK-Shenzhen / SRIBD</p>
       <nav class="toc" aria-label="Page sections">
         <a href="#overview">Overview</a>
         <a href="#original-contributions">Contributions</a>
@@ -97,9 +97,9 @@
           <li>Self-supervised radio field reconstruction: statistical channels are recovered without ground-truth APS labels.</li>
         </ul>
         <div class="formula">
-          Joint training objective of MM-LSCM, following arXiv:2508.06054, Eq. (23):<br>
-          <code>ℓ(Θ) = ℓ_radio + λ₂ · ℓ_env</code><br>
-          where <code>ℓ_radio</code> enforces consistency with beam-wise RSRP measurements and <code>ℓ_env</code> supervises rendered obstacle depth from the point-cloud modality. Point clouds therefore provide independent learning supervision, not only environmental context.
+          <p class="formula-note">Joint training objective of MM-LSCM, following arXiv:2508.06054, Eq. (23):</p>
+          <p class="eq" role="math" aria-label="ell of Theta equals ell radio plus lambda 2 times ell env">ℓ(Θ) = ℓ<sub>radio</sub> + λ<sub>2</sub> · ℓ<sub>env</sub></p>
+          <p class="formula-note">where <span class="sym">ℓ<sub>radio</sub></span> enforces consistency with beam-wise RSRP measurements and <span class="sym">ℓ<sub>env</sub></span> supervises rendered obstacle depth from the point-cloud modality. Point clouds therefore provide independent learning supervision, not only environmental context.</p>
         </div>
         <figure class="figure">
           <div class="figure-scroll">
@@ -199,13 +199,15 @@
         <p>This motivates a sparse representation perspective on physical field learning: identifying propagation-relevant structures from dense environmental observations and learning compact representations that support field reconstruction and prediction.</p>
         <p>In our Gaussian scatterer framework, environmental point clouds provide geometric candidates, while radio measurements guide the learning of effective scatterer locations and their propagation-related attributes. Our multimodal neural radio field framework provides a complementary implicit representation by incorporating environmental geometry into continuous field learning.</p>
         <div class="formula">
-          Relaxed-Mean structure from the original RadSplatter preprint, Section 3.2, Eq. (11):<br>
-          <code>μ = T P_raw + B</code><br>
-          <code>P_raw ∈ R^{R×3}</code> is the original environmental point cloud.<br>
-          <code>T ∈ R^{N×R}</code> is a trainable selection matrix constrained to the simplex.<br>
-          <code>B ∈ R^{N×3}</code> is a location refinement term.<br>
-          <code>μ ∈ R^{N×3}</code> contains the learned effective Gaussian scatterer locations.<br>
-          A Maximum Element Constraint further encourages each row of <code>T</code> to concentrate on a dominant geometric observation. This page does not claim an unverified sparse-recovery guarantee.
+          <p class="formula-note">Relaxed-Mean structure from the original RadSplatter preprint, Section 3.2, Eq. (11):</p>
+          <p class="eq" role="math" aria-label="mu equals T times P raw plus B">μ = T P<sub>raw</sub> + B</p>
+          <ul class="eq-defs">
+            <li><span class="sym">P<sub>raw</sub> ∈ ℝ<sup>R×3</sup></span> is the original environmental point cloud.</li>
+            <li><span class="sym">T ∈ ℝ<sup>N×R</sup></span> is a trainable selection matrix constrained to the simplex.</li>
+            <li><span class="sym">B ∈ ℝ<sup>N×3</sup></span> is a location refinement term.</li>
+            <li><span class="sym">μ ∈ ℝ<sup>N×3</sup></span> contains the learned effective Gaussian scatterer locations.</li>
+          </ul>
+          <p class="formula-note">A Maximum Element Constraint further encourages each row of <span class="sym">T</span> to concentrate on a dominant geometric observation. This page does not claim an unverified sparse-recovery guarantee.</p>
         </div>
         <div class="flow">
           <div class="box">Dense Environmental Point Cloud<br>P_raw (R × 3)</div>

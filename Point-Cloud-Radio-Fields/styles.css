@@ -165,6 +165,24 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
   padding: 14px 16px;
   margin: 14px 0;
 }
+.formula-note { margin: 0 0 10px; }
+.formula-note:last-child { margin-bottom: 0; }
+.eq {
+  margin: 0 0 12px;
+  text-align: center;
+  font-size: 1.28rem;
+  font-family: "Times New Roman", Times, "Source Serif 4", serif;
+  letter-spacing: 0.02em;
+}
+.eq-defs {
+  margin: 0;
+  padding-left: 1.15rem;
+}
+.eq-defs li { margin: 0.28rem 0; }
+.sym {
+  font-family: "Times New Roman", Times, "Source Serif 4", serif;
+  white-space: nowrap;
+}
 .formula code { font-size: 1.02rem; }
 
 .bibtex {
