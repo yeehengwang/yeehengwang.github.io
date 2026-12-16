@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Point-Cloud-Assisted Wireless Physical Field Learning | Gaussian Scatterers and Multimodal Radio Fields</title>
+  <meta name="description" content="Research on learning effective wireless scatterers from dense LiDAR point clouds and sparse radio measurements. Explore multimodal neural radio fields, wireless 3D Gaussian Splatting, sparse representation and physical field learning through MM-LSCM, RadSplatter, RadCloudSplat and PC-TGS.">
+  <link rel="canonical" href="https://yeehengwang.github.io/Point-Cloud-Radio-Fields/">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="kicker">Unified Research Overview</div>
+      <h1>Point-Cloud-Assisted Wireless Physical Field Learning</h1>
+      <p class="subtitle">Multimodal Neural Radio Fields and Gaussian Scatterer Representations</p>
+      <p class="tagline">Beyond Initialization: From Dense Environmental Point Clouds to Effective Wireless Scatterers</p>
+      <div class="chips">
+        <span class="chip">Sparse Representation</span>
+        <span class="chip">Physical Field Learning</span>
+        <span class="chip">Multimodal Radio Fields</span>
+        <span class="chip">Gaussian Scatterers</span>
+        <span class="chip">Wireless 3D Gaussian Splatting</span>
+        <span class="chip">LiDAR Point Clouds</span>
+        <span class="chip">Wireless Channel Modeling</span>
+      </div>
+      <nav class="toc" aria-label="Page sections">
+        <a href="#overview">Overview</a>
+        <a href="#original-contributions">Original Contributions</a>
+        <a href="#beyond-initialization">Beyond Initialization</a>
+        <a href="#gaussian-scatterers">Gaussian Scatterer Learning</a>
+        <a href="#sparse-representation">Sparse Representation</a>
+        <a href="#publications">Publications</a>
+        <a href="#code">Code</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="overview">
+      <div class="wrap">
+        <h2>Research Overview</h2>
+        <p class="lead">We investigate how dense environmental point clouds and sparse radio measurements can be jointly utilized to learn wireless physical fields.</p>
+        <p>A central question in our research is how to discover propagation-relevant components from dense geometric observations, rather than treating every point in the physical environment as equally important.</p>
+        <p>Our research explores environmental point clouds as an independent sensing modality for wireless field learning, incorporating geometric information into the learning process beyond conventional spatial initialization.</p>
+        <p>We investigate two complementary representations:</p>
+        <ul>
+          <li id="multimodal-radio-fields"><strong>Multimodal Neural Radio Fields:</strong> Integrating LiDAR-derived geometric features, depth supervision and radio measurements through self-supervised neural radio field learning.</li>
+          <li><strong>Explicit Gaussian Scatterer Representations:</strong> Learning effective wireless scatterers from dense environmental point clouds and representing them using 3D Gaussian primitives.</li>
+        </ul>
+        <p>Our broader research objective is to connect <strong>Sparse Representation</strong> and <strong>Physical Field Learning</strong> through the discovery of compact, propagation-relevant representations from multimodal observations.</p>
+
+        <div class="cards">
+          <article class="card">
+            <h3>MM-LSCM</h3>
+            <p class="meta">Multimodal Neural Radio Fields</p>
+            <p>APS Reconstruction</p>
+            <p class="links"><a href="https://arxiv.org/abs/2508.06054">Paper</a> <a href="https://github.com/yeehengwang/MM-LSCM">Code</a> <a href="https://yeehengwang.github.io/MM-LSCM/">Project</a></p>
+          </article>
+          <article class="card">
+            <h3>RadSplatter / RadCloudSplat</h3>
+            <p class="meta">Gaussian Scatterer Learning</p>
+            <p>Radiomap Extrapolation</p>
+            <p class="links"><a href="https://arxiv.org/abs/2502.12686">Paper</a> <a href="https://github.com/yeehengwang/RadCloudSplat">Code</a> <a href="https://yeehengwang.github.io/RadCloudSplat/">Project</a></p>
+          </article>
+          <article class="card">
+            <h3>PC-TGS</h3>
+            <p class="meta">Angular-Domain Gaussian Splatting</p>
+            <p>APS Extrapolation</p>
+            <p class="links"><a href="https://arxiv.org/abs/2606.18734">Paper</a> <a href="https://github.com/yeehengwang/PC-TGS">Code</a> <a href="https://yeehengwang.github.io/PC-TGS/">Project</a></p>
+          </article>
+        </div>
+
+        <figure class="figure">
+          <figcaption><strong>From Dense Point Clouds to Compact and Predictive Wireless Field Representations</strong></figcaption>
+          <div class="flow" role="img" aria-label="Research framework from dense LiDAR point clouds and sparse wireless measurements to implicit neural radio fields and explicit Gaussian scatterers.">
+            <div class="flow-row">
+              <div class="box">Dense Environmental LiDAR Point Clouds</div>
+              <div class="box">Sparse Wireless Measurements</div>
+            </div>
+            <div class="arrow">↓</div>
+            <div class="box">Multimodal Physical Field Learning</div>
+            <div class="arrow">↓</div>
+            <div class="flow-row">
+              <div class="box">Implicit Field Representation<br>Neural Radio Fields<br>MM-LSCM<br>APS Reconstruction</div>
+              <div class="box alt">Explicit Field Representation<br>Effective Gaussian Scatterers<br>RadCloudSplat: Radio Map Extrapolation<br>PC-TGS: APS Extrapolation</div>
+            </div>
+          </div>
+          <figcaption>Dense geometric observations describe the environment, while radio measurements reveal its propagation characteristics. Our research investigates how these complementary modalities can be combined to discover effective components and learn compact representations of wireless physical fields. The original environment geometry is dense, while an effective wireless representation can be compact.</figcaption>
+        </figure>
+        <p class="note">MM-LSCM is an implicit wireless physical field representation. RadCloudSplat and PC-TGS are explicit Gaussian scatterer representations. The diagram shows technical relationships, not publication order.</p>
+      </div>
+    </section>
+
+    <section id="original-contributions">
+      <div class="wrap">
+        <h2>Original Research Contributions</h2>
+        <h3>Contribution I. Point Clouds as an Independent Learning Modality</h3>
+        <p>Corresponding work: <a href="https://arxiv.org/abs/2508.06054">MM-LSCM</a>.</p>
+        <p>MM-LSCM advances point-cloud-assisted wireless field learning by treating environmental LiDAR point clouds as an independent sensing modality rather than merely a source of spatial initialization. Point-cloud observations participate directly in both neural field representation and model training through voxel-density features and geometric depth supervision. By jointly exploiting radio measurements and environmental geometry, MM-LSCM establishes a multimodal self-supervised learning framework for neural radio field reconstruction without requiring ground-truth angular power spectrum labels.</p>
+        <ul>
+          <li>Point-cloud-based feature learning: voxel density from environmental point clouds enters the neural radio field as an input feature.</li>
+          <li>Point-cloud-based geometric supervision: LiDAR-derived obstacle depth provides an independent geometric loss.</li>
+          <li>Joint multimodal learning: radio measurements and environmental geometry are optimized together.</li>
+          <li>Self-supervised radio field reconstruction: statistical channels are recovered without ground-truth APS labels.</li>
+        </ul>
+        <div class="formula">
+          Joint training objective of MM-LSCM, following arXiv:2508.06054, Eq. (23):<br>
+          <code>ℓ(Θ) = ℓ_radio + λ₂ · ℓ_env</code><br>
+          where <code>ℓ_radio</code> enforces consistency with beam-wise RSRP measurements and <code>ℓ_env</code> supervises rendered obstacle depth from the point-cloud modality. Point clouds therefore provide independent learning supervision, not only environmental context.
+        </div>
+        <figure class="figure">
+          <img src="assets/mm-lscm-framework.png" alt="MM-LSCM ray diagram: base station rays sample voxel positions and point-cloud density to render radio signals toward a target grid.">
+          <figcaption>MM-LSCM uses voxel position, point-cloud density, target-grid location and ray direction as inputs to a multimodal neural radio radiance field.</figcaption>
+        </figure>
+
+        <h3 id="gaussian-scatterers">Contribution II. Learning Effective Wireless Scatterers from Dense Point Clouds</h3>
+        <p>Corresponding work: <a href="https://arxiv.org/abs/2502.12686v1">RadSplatter</a> / <a href="https://arxiv.org/abs/2502.12686">RadCloudSplat</a>.</p>
+        <p>RadCloudSplat was originally introduced under the name RadSplatter in February 2025. The original preprint, submitted on February 18, 2025, is <a href="https://arxiv.org/abs/2502.12686v1">RadSplatter: Extending 3D Gaussian Splatting to Radio Frequencies for Wireless Radiomap Extrapolation</a>. The later title is <a href="https://arxiv.org/abs/2502.12686">RadCloudSplat: Scatterer-Driven 3D Gaussian Splatting with Point-Cloud Priors for Radiomap Extrapolation</a>. These names refer to the same arXiv record, not two independent papers.</p>
+        <p>Originally introduced in February 2025, RadSplatter investigates how effective wireless scatterers can be learned from dense and noisy environmental point clouds using sparse radio measurements. Unlike conventional point-cloud initialization, Relaxed-Mean reparameterization maintains an explicit relationship between environmental geometric observations and learnable Gaussian scatterer locations throughout optimization. Radio measurements guide the selection and spatial refinement of propagation-relevant components, enabling an explicit Gaussian representation of the wireless environment.</p>
+        <ul>
+          <li>Learn effective virtual scatterers from dense and noisy environmental point clouds.</li>
+          <li>Represent wireless scatterers explicitly with 3D Gaussian primitives.</li>
+          <li>Learn scatterer locations through Relaxed-Mean reparameterization.</li>
+          <li>Jointly optimize scatterer locations and propagation-related attributes.</li>
+          <li>Use the learned scatterers for radiomap extrapolation.</li>
+        </ul>
+        <figure class="figure">
+          <img src="assets/radcloudsplat-arch.png" alt="RadCloudSplat architecture: LiDAR point cloud and sparse RSS enter a Relaxed-Mean model, then camera-free projection and electromagnetic splatting produce radiomap predictions.">
+          <figcaption>RadCloudSplat selects key virtual scatterers from dense point clouds with Relaxed-Mean reparameterization, then renders radiomaps by camera-free electromagnetic splatting.</figcaption>
+        </figure>
+
+        <h3>Contribution III. Gaussian Scatterer Representations for Angular-Domain Channel Prediction</h3>
+        <p>Corresponding work: <a href="https://arxiv.org/abs/2606.18734">PC-TGS</a>.</p>
+        <p>PC-TGS extends point-cloud-assisted Gaussian scatterer learning to angular-domain statistical channel prediction. By learning anisotropic Gaussian scatterers from dense LiDAR geometry and sparse radio measurements, PC-TGS predicts angular power spectra at unmeasured outdoor locations through tangent-plane projection and depth-aware electromagnetic splatting. This extends explicit Gaussian scatterer representations from scalar radio maps to spatially distributed angular channel characteristics. The emphasis is APS extrapolation, not only APS reconstruction.</p>
+        <ul>
+          <li>Joint use of dense LiDAR geometry and sparse RSRP measurements.</li>
+          <li>Learning of anisotropic Gaussian scatterers.</li>
+          <li>Point-cloud-assisted scatterer initialization and subsequent refinement.</li>
+          <li>Projection of 3D scatterers into the local angular domain.</li>
+          <li>APS prediction by Tangent Gaussian Splatting at unmeasured outdoor locations.</li>
+        </ul>
+        <figure class="figure">
+          <img src="assets/pc-tgs-framework.png" alt="PC-TGS framework: LiDAR point cloud and sparse RSRP enter Relaxed-Mean scatterer learning, then tangent-plane projection and electromagnetic splatting produce APS extrapolation.">
+          <figcaption>PC-TGS learns anisotropic Gaussian scatterers from dense LiDAR geometry and sparse RSRP measurements, then extrapolates angular power spectra at unmeasured outdoor locations.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="beyond-initialization">
+      <div class="wrap">
+        <h2>Beyond Point Cloud Initialization</h2>
+        <h3>Point Clouds as a Learning Modality for Wireless Physical Fields</h3>
+        <p>Environmental point clouds can play fundamentally different roles in wireless field modeling.</p>
+        <p>In initialization-based approaches, measured point coordinates provide starting positions for subsequent optimization. Once initialization is completed, the original geometric observations may no longer participate directly in the learning objective.</p>
+        <p>Our research investigates a different role for environmental point clouds: incorporating geometry directly into the learning of propagation-relevant representations.</p>
+        <p>In MM-LSCM, point-cloud-derived geometric features and explicit depth supervision contribute to multimodal neural radio field learning. In RadCloudSplat and PC-TGS, environmental point clouds participate in the parameterization and refinement of effective Gaussian scatterer locations.</p>
+        <table>
+          <thead>
+            <tr><th>Approach</th><th>Role of point clouds</th><th>Representation</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Random Initialization</td><td>No measured environmental geometry</td><td>Spatial primitives</td></tr>
+            <tr><td>Point Cloud Initialization</td><td>Initial spatial coordinates</td><td>Spatial primitives</td></tr>
+            <tr><td>MM-LSCM</td><td>Geometric features and depth supervision</td><td>Implicit neural radio fields</td></tr>
+            <tr><td>RadCloudSplat</td><td>Learnable scatterer location parameterization</td><td>Explicit Gaussian scatterers</td></tr>
+            <tr><td>PC-TGS</td><td>Geometry-assisted scatterer learning and refinement</td><td>Explicit anisotropic Gaussian scatterers</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Why Learn Scatterers from Point Clouds?</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Method</th>
+              <th>Environmental point clouds</th>
+              <th>Location optimization</th>
+              <th>RM reparameterization</th>
+              <th class="num">RSS MAE (dB) ↓</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Random-Initial-Fixed</td><td>No</td><td>No</td><td>No</td><td class="num">53.234</td></tr>
+            <tr><td>Random-Initial-Opt</td><td>No</td><td>Yes</td><td>No</td><td class="num">10.463</td></tr>
+            <tr><td>Random-Points-Opt</td><td>Yes</td><td>Yes</td><td>No</td><td class="num">8.167</td></tr>
+            <tr><td>RadSplatter</td><td>Yes</td><td>Yes</td><td>Yes</td><td class="num">7.564</td></tr>
+          </tbody>
+        </table>
+        <p class="note">Source: Original RadSplatter preprint, February 2025, Section 4.2, Table 2. Synthetic dataset. <a href="https://arxiv.org/html/2502.12686v1">arXiv:2502.12686v1</a>.</p>
+        <p>The ablation study distinguishes three factors in Gaussian scatterer learning: optimizing scatterer locations, incorporating environmental point-cloud observations, and learning scatterer locations through Relaxed-Mean reparameterization. Compared with point-cloud initialization followed by direct location optimization, Relaxed-Mean reparameterization further reduces RSS prediction error in this experiment. Random initialization, point-cloud initialization, and point-cloud-assisted scatterer learning are three different technical mechanisms.</p>
+      </div>
+    </section>
+
+    <section id="sparse-representation">
+      <div class="wrap">
+        <h2>Sparse Representation for Physical Field Learning</h2>
+        <p id="physical-field-learning">Physical environments may contain millions of geometric observations. However, the propagation characteristics relevant to a particular wireless prediction task may be captured through a considerably smaller collection of effective components.</p>
+        <p>This motivates a sparse representation perspective on physical field learning: identifying propagation-relevant structures from dense environmental observations and learning compact representations that support field reconstruction and prediction.</p>
+        <p>In our Gaussian scatterer framework, environmental point clouds provide geometric candidates, while radio measurements guide the learning of effective scatterer locations and their propagation-related attributes. Our multimodal neural radio field framework provides a complementary implicit representation by incorporating environmental geometry into continuous field learning.</p>
+        <div class="formula">
+          Relaxed-Mean structure from the original RadSplatter preprint, Section 3.2, Eq. (11):<br>
+          <code>μ = T P_raw + B</code><br>
+          <code>P_raw ∈ R^{R×3}</code> is the original environmental point cloud.<br>
+          <code>T ∈ R^{N×R}</code> is a trainable selection matrix constrained to the simplex.<br>
+          <code>B ∈ R^{N×3}</code> is a location refinement term.<br>
+          <code>μ ∈ R^{N×3}</code> contains the learned effective Gaussian scatterer locations.<br>
+          A Maximum Element Constraint further encourages each row of <code>T</code> to concentrate on a dominant geometric observation. This page does not claim an unverified sparse-recovery guarantee.
+        </div>
+        <div class="flow">
+          <div class="box">Dense Environmental Point Cloud<br>P_raw (R × 3)</div>
+          <div class="arrow">Learnable Selection Matrix T (N × R) ↓</div>
+          <div class="box">Selected Geometric Components</div>
+          <div class="arrow">Spatial Refinement B ↓</div>
+          <div class="box">Effective Scatterer Locations μ (N × 3)</div>
+          <div class="arrow">↓</div>
+          <div class="box alt">Gaussian Scatterer Learning → Physical Field Prediction</div>
+        </div>
+        <p>The formulation has two compactness aspects. Representation compactness uses a finite number of effective scatterers to represent propagation-relevant structure in a dense environment. Sparse geometric selection encourages each scatterer location to associate mainly with a small number of representative environmental points.</p>
+        <table>
+          <thead>
+            <tr><th>Representation</th><th class="num">RadCloudSplat</th><th class="num">PC-TGS</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Original LiDAR points</td><td class="num">5,963,068</td><td class="num">over 5 million</td></tr>
+            <tr><td>Candidate points after preprocessing</td><td class="num">edge-point subset; exact count not reported</td><td class="num">not reported as a separate public count</td></tr>
+            <tr><td>Learned Gaussian scatterers</td><td class="num">2,000</td><td class="num">2,000</td></tr>
+            <tr><td>Point-to-scatterer ratio</td><td class="num">about 2,982 : 1</td><td class="num">greater than 2,500 : 1</td></tr>
+          </tbody>
+        </table>
+        <p class="note">Sources: RadCloudSplat / RadSplatter City A synthetic setting and PC-TGS city-scale evaluation. Only publicly reported counts are used. No new experiment was run for this page.</p>
+
+        <h3>Broader Research Themes</h3>
+        <table>
+          <thead>
+            <tr><th>Research theme</th><th>Connection to our work</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Sparse Representation</td><td>Learning compact representations of effective propagation components</td></tr>
+            <tr><td>Physical Field Learning</td><td>Learning spatially distributed physical characteristics from observations</td></tr>
+            <tr><td>Multimodal Learning</td><td>Combining geometric and wireless observations</td></tr>
+            <tr><td>Explicit Field Representation</td><td>Learnable Gaussian scatterers</td></tr>
+            <tr><td>Implicit Field Representation</td><td>Continuous neural radio fields</td></tr>
+            <tr><td>Physical Field Reconstruction</td><td>Radio map and angular power spectrum reconstruction</td></tr>
+            <tr><td>Physical Field Prediction</td><td>Extrapolation to unmeasured spatial locations</td></tr>
+          </tbody>
+        </table>
+        <p class="links">
+          Related Research:
+          <a href="#sparse-representation">Sparse Representation</a>
+          <a href="#physical-field-learning">Physical Field Learning</a>
+          <a href="https://myweb.cuhk.edu.cn/changtsunghui/Home">Faculty Research Homepage</a>
+          <a href="https://yokoxue.github.io/">Ye Xue Homepage</a>
+        </p>
+      </div>
+    </section>
+
+    <section id="publications">
+      <div class="wrap">
+        <h2>Research Publications and Original Preprints</h2>
+
+        <h3>MM-LSCM: Point Clouds as a Learning Modality for Neural Radio Fields</h3>
+        <p><strong>Multi-Modal Neural Radio Radiance Field for Localized Statistical Channel Modelling</strong></p>
+        <p>Yiheng Wang, Shutao Zhang, Ye Xue, Tsung-Hui Chang. IEEE Globecom Workshops 2025.</p>
+        <p>MM-LSCM investigates how environmental LiDAR point clouds can be integrated with wireless measurements as complementary sensing modalities for neural radio field learning. The framework incorporates point-cloud-derived geometric information and beam-wise RSRP observations through a dual-branch neural radio radiance field and self-supervised volume rendering. Environmental geometry contributes to both spatial representation and depth supervision, enabling angular power spectrum reconstruction without requiring ground-truth APS labels.</p>
+        <p class="links"><a href="https://arxiv.org/abs/2508.06054">arXiv:2508.06054</a> <a href="https://doi.org/10.1109/gcwkshps68340.2025.11591021">IEEE DOI</a> <a href="https://yeehengwang.github.io/MM-LSCM/">Project page</a></p>
+
+        <h3>RadSplatter / RadCloudSplat: Learning Effective Gaussian Scatterers from Dense Point Clouds</h3>
+        <p><strong>RadCloudSplat: Scatterer-Driven 3D Gaussian Splatting with Point-Cloud Priors for Radiomap Extrapolation</strong></p>
+        <p>Yiheng Wang, Ye Xue, Shutao Zhang, Hongmiao Fan, Tsung-Hui Chang. IEEE INFOCOM 2026. Originally introduced as RadSplatter on February 18, 2025.</p>
+        <p>RadCloudSplat, originally introduced as RadSplatter in February 2025, investigates how effective wireless scatterers can be learned from dense and noisy environmental point clouds using sparse radio measurements. The framework explicitly represents environmental scatterers using 3D Gaussian primitives and introduces Relaxed-Mean reparameterization to learn scatterer locations from point-cloud geometry. Unlike methods that use environmental point clouds only for spatial initialization, the proposed parameterization incorporates geometric observations into scatterer learning and radio field optimization.</p>
+        <p class="links"><a href="https://arxiv.org/abs/2502.12686v1">Original preprint v1</a> <a href="https://arxiv.org/abs/2502.12686">Latest arXiv</a> <a href="https://doi.org/10.1109/infocom59046.2026.11571385">IEEE DOI</a> <a href="https://yeehengwang.github.io/RadCloudSplat/">Project page</a></p>
+
+        <h3>PC-TGS: Gaussian Scatterer Learning for Angular-Domain Channel Prediction</h3>
+        <p><strong>Point-Cloud-Assistant Localized Statistical Channel Prediction by Tangent Gaussian Splatting</strong></p>
+        <p>Ye Xue, Yiheng Wang, Xinhua Shao, Qi Yan, Shutao Zhang, Tsung-Hui Chang. IEEE Transactions on Wireless Communications, 2026.</p>
+        <p>PC-TGS investigates how point-cloud-assisted Gaussian scatterer representations can support angular-domain statistical channel prediction at unmeasured outdoor locations. Environmental scatterers are represented as anisotropic 3D Gaussians whose positions are initialized and refined through point-cloud-based Relaxed-Mean reparameterization. Tangent-plane projection and depth-aware electromagnetic splatting enable the prediction of angular power spectra from sparse radio measurements and dense environmental geometry.</p>
+        <p class="links"><a href="https://arxiv.org/abs/2606.18734">arXiv:2606.18734</a> <a href="https://doi.org/10.1109/TWC.2026.3696997">IEEE DOI</a> <a href="https://yeehengwang.github.io/PC-TGS/">Project page</a></p>
+
+        <h3>Research Overview Comparison</h3>
+        <table>
+          <thead>
+            <tr><th>Method</th><th>Input modalities</th><th>Role of point clouds</th><th>Representation</th><th>Application</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>MM-LSCM</td><td>LiDAR + RSRP</td><td>Geometric features and supervision</td><td>Implicit Neural Radio Fields</td><td>APS Reconstruction</td></tr>
+            <tr><td>RadCloudSplat</td><td>LiDAR + RSS</td><td>Scatterer location learning</td><td>Explicit Gaussian Scatterers</td><td>Radiomap Extrapolation</td></tr>
+            <tr><td>PC-TGS</td><td>LiDAR + RSRP</td><td>Scatterer learning and refinement</td><td>Explicit Gaussian Scatterers</td><td>APS Extrapolation</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Which Method Should I Use?</h3>
+        <table>
+          <thead>
+            <tr><th>Research objective</th><th>Relevant work</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Introduce LiDAR geometry into neural radio field learning</td><td><a href="https://yeehengwang.github.io/MM-LSCM/">MM-LSCM</a></td></tr>
+            <tr><td>Use point clouds as an independent sensing modality</td><td><a href="https://yeehengwang.github.io/MM-LSCM/">MM-LSCM</a></td></tr>
+            <tr><td>Learn effective wireless scatterers from point clouds</td><td><a href="https://yeehengwang.github.io/RadCloudSplat/">RadCloudSplat</a></td></tr>
+            <tr><td>Study Gaussian scatterer location optimization</td><td>RadCloudSplat, PC-TGS</td></tr>
+            <tr><td>Study point-cloud use beyond initialization</td><td>All three works</td></tr>
+            <tr><td>Learn compact representations of wireless environments</td><td>RadCloudSplat, PC-TGS</td></tr>
+            <tr><td>Construct a radio map from sparse measurements</td><td><a href="https://yeehengwang.github.io/RadCloudSplat/">RadCloudSplat</a></td></tr>
+            <tr><td>Recover APS without ground-truth APS labels</td><td><a href="https://yeehengwang.github.io/MM-LSCM/">MM-LSCM</a></td></tr>
+            <tr><td>Predict APS at unmeasured outdoor locations</td><td><a href="https://yeehengwang.github.io/PC-TGS/">PC-TGS</a></td></tr>
+            <tr><td>Explore LiDAR-assisted statistical channel modeling</td><td>MM-LSCM, PC-TGS</td></tr>
+            <tr><td>Compare explicit and implicit physical field representations</td><td>All three works</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="code">
+      <div class="wrap">
+        <h2>Open-Source Implementations</h2>
+        <ul>
+          <li>MM-LSCM: <a href="https://github.com/yeehengwang/MM-LSCM">github.com/yeehengwang/MM-LSCM</a></li>
+          <li>RadCloudSplat, formerly RadSplatter: <a href="https://github.com/yeehengwang/RadCloudSplat">github.com/yeehengwang/RadCloudSplat</a></li>
+          <li>PC-TGS: <a href="https://github.com/yeehengwang/PC-TGS">github.com/yeehengwang/PC-TGS</a>. The earlier address <a href="https://github.com/chenjiadie/PC-TGS">github.com/chenjiadie/PC-TGS</a> currently redirects to the same repository. The working project page is <a href="https://yeehengwang.github.io/PC-TGS/">yeehengwang.github.io/PC-TGS/</a>.</li>
+        </ul>
+        <h3>BibTeX</h3>
+        <div class="formula"><code>@inproceedings{wang2025multi,<br>
+title={Multi-modal neural radio radiance field for localized statistical channel modelling},<br>
+author={Wang, Yiheng and Zhang, Shutao and Xue, Ye and Chang, Tsung-Hui},<br>
+booktitle={2025 IEEE Globecom Workshops (GC Wkshps)},<br>
+pages={1005--1010}, year={2025}, organization={IEEE}<br>
+}</code></div>
+        <div class="formula"><code>@inproceedings{wang2026radcloudsplat,<br>
+title={RadCloudSplat: Scatterer-Driven 3D Gaussian Splatting with Point-Cloud Priors for Radiomap Extrapolation},<br>
+author={Wang, Yiheng and Xue, Ye and Zhang, Shutao and Fan, Hongmiao and Chang, Tsung-Hui},<br>
+booktitle={IEEE INFOCOM 2026-IEEE Conference on Computer Communications},<br>
+year={2026}, organization={IEEE}<br>
+}</code></div>
+        <div class="formula"><code>@article{xue2026point,<br>
+title={Point-Cloud-Assistant Localized Statistical Channel Prediction by Tangent Gaussian Splatting},<br>
+author={Xue, Ye and Wang, Yiheng and Shao, Xinhua and Yan, Qi and Zhang, Shutao and Chang, Tsung-Hui},<br>
+journal={IEEE Transactions on Wireless Communications},<br>
+volume={25}, pages={17816--17830}, year={2026}, doi={10.1109/TWC.2026.3696997}<br>
+}</code></div>
+      </div>
+    </section>
+
+    <section id="faq" class="faq">
+      <div class="wrap">
+        <h2>Research Questions and Technical Insights</h2>
+
+        <details open>
+          <summary>Q1. How can environmental point clouds be used for wireless field learning?</summary>
+          <p>Environmental point clouds provide geometric information about obstacles and surrounding structures. Combining these observations with radio measurements enables geometry-aware learning of wireless propagation characteristics. MM-LSCM investigates this idea through implicit neural radio fields, while RadCloudSplat and PC-TGS employ explicit Gaussian scatterer representations.</p>
+          <p>Related works: <a href="https://arxiv.org/abs/2508.06054">MM-LSCM</a>, <a href="https://arxiv.org/abs/2502.12686">RadCloudSplat</a>, <a href="https://arxiv.org/abs/2606.18734">PC-TGS</a>.</p>
+        </details>
+        <details>
+          <summary>Q2. How can point clouds serve as an independent sensing modality for neural radio field learning?</summary>
+          <p>MM-LSCM incorporates LiDAR-derived voxel density as an input feature and obstacle depth as a geometric supervision signal. These geometric observations complement radio measurements during self-supervised training, allowing environmental point clouds to participate directly in neural radio field learning.</p>
+          <p>Related work: <a href="https://arxiv.org/abs/2508.06054">MM-LSCM</a>.</p>
+        </details>
+        <details>
+          <summary>Q3. How can effective wireless scatterers be extracted from dense point clouds?</summary>
+          <p>Dense point clouds contain geometric observations that are not equally relevant to wireless propagation. RadCloudSplat introduces Relaxed-Mean reparameterization to learn effective virtual scatterer locations from geometric candidates under radio measurement supervision.</p>
+          <p>Related works: <a href="https://arxiv.org/abs/2502.12686v1">RadSplatter v1</a>, <a href="https://arxiv.org/abs/2502.12686">RadCloudSplat</a>.</p>
+        </details>
+        <details>
+          <summary>Q4. How can 3D Gaussian Splatting represent wireless scatterers?</summary>
+          <p>Effective wireless scatterers can be represented using learnable 3D Gaussian primitives with spatial and propagation-related attributes. RadCloudSplat applies this representation to wireless radiomap extrapolation, while PC-TGS develops angular-domain Gaussian projection for statistical channel prediction.</p>
+          <p>Related works: <a href="https://arxiv.org/abs/2502.12686">RadCloudSplat</a>, <a href="https://arxiv.org/abs/2606.18734">PC-TGS</a>.</p>
+        </details>
+        <details>
+          <summary>Q5. What is the difference between point-cloud initialization and point-cloud-assisted learning?</summary>
+          <p>Point-cloud initialization uses geometric observations to determine starting locations for spatial primitives. Point-cloud-assisted learning incorporates environmental geometry into the subsequent learning process through feature encoding, geometric supervision or geometry-dependent parameterization.</p>
+          <p>Related works: MM-LSCM, RadCloudSplat, PC-TGS.</p>
+        </details>
+        <details>
+          <summary>Q6. How can sparse representation be applied to wireless physical fields?</summary>
+          <p>A complex wireless environment may admit a compact representation through a collection of effective propagation-related components. Gaussian scatterer learning provides one approach to discovering these components from dense environmental geometry and limited wireless measurements. The original RadSplatter formulation additionally investigates geometric selection through a learnable selection matrix.</p>
+          <p>Related works: RadSplatter v1, RadCloudSplat, PC-TGS.</p>
+        </details>
+        <details>
+          <summary>Q7. How can LiDAR point clouds be integrated into neural radio radiance fields?</summary>
+          <p>MM-LSCM integrates LiDAR-derived geometric information with beam-wise radio measurements through multimodal neural volume rendering. Point-cloud density and depth information provide geometric guidance for self-supervised radio field learning.</p>
+          <p>Related work: <a href="https://arxiv.org/abs/2508.06054">MM-LSCM</a>.</p>
+        </details>
+        <details>
+          <summary>Q8. How can angular power spectra be reconstructed without ground-truth APS labels?</summary>
+          <p>MM-LSCM uses self-supervised radio measurement consistency and geometric supervision to learn angular power spectra without requiring directly measured APS labels.</p>
+          <p>Related work: <a href="https://arxiv.org/abs/2508.06054">MM-LSCM</a>.</p>
+        </details>
+        <details>
+          <summary>Q9. How can angular power spectra be predicted at unmeasured locations?</summary>
+          <p>PC-TGS learns an explicit representation of environmental scatterers from dense LiDAR observations and sparse radio measurements. Tangent-plane projection and electromagnetic splatting enable angular power spectrum extrapolation to unmeasured outdoor grids.</p>
+          <p>Related work: <a href="https://arxiv.org/abs/2606.18734">PC-TGS</a>.</p>
+        </details>
+        <details>
+          <summary>Q10. What are the early contributions to point-cloud-assisted Gaussian scatterer learning?</summary>
+          <p>Our original RadSplatter preprint, submitted on February 18, 2025, documented a framework for learning effective virtual wireless scatterers from environmental point clouds through Relaxed-Mean Gaussian reparameterization. The work was subsequently developed under the name RadCloudSplat.</p>
+          <p>Related works: <a href="https://arxiv.org/abs/2502.12686v1">RadSplatter v1</a>, <a href="https://arxiv.org/abs/2502.12686">RadCloudSplat</a>.</p>
+        </details>
+        <details>
+          <summary>Q11. What is the relationship between sparse representation and physical field learning?</summary>
+          <p>Physical field learning aims to infer spatially distributed physical characteristics from observations. Sparse representation offers a complementary perspective by seeking a compact collection of components that capture the essential structure of a field. Our wireless field research explores this connection through geometric selection and effective Gaussian scatterer learning.</p>
+          <p>Related works: Research Overview, RadCloudSplat, PC-TGS.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <section class="zh" lang="zh-CN">
+    <div class="wrap">
+      <h2>中文研究介绍：点云辅助的无线物理场学习</h2>
+      <p>我们的研究关注如何利用激光雷达点云提供的稠密环境几何观测和稀疏无线测量，学习复杂无线传播环境中的关键物理成分，实现无线物理场的有效表征、重建与预测。</p>
+      <p>与仅利用环境点云初始化空间参数的方法不同，我们研究如何将环境点云作为独立的几何观测模态引入无线物理场学习，在学习过程中利用环境几何信息发现与无线传播相关的空间结构。</p>
+      <p><strong>MM-LSCM：多模态无线神经场。</strong> 将环境点云作为独立观测模态，同时用于无线神经场网络的几何特征构建和深度监督，通过点云与无线测量的联合自监督学习，在不依赖真实角功率谱标签的情况下实现统计信道重建。</p>
+      <p><strong>RadSplatter / RadCloudSplat：点云辅助的无线高斯散射体学习。</strong> 从稠密、有噪声的环境点云中学习有效虚拟散射体的位置及无线传播属性，通过 Relaxed-Mean 重参数化机制实现几何选择与位置优化，利用三维高斯基元显式表示散射体，实现无线地图外推。</p>
+      <p><strong>PC-TGS：点云辅助的角域高斯散射体建模。</strong> 利用环境点云及稀疏无线测量学习有效散射体，通过切平面高斯投影及电磁泼溅，实现未测量室外位置的角功率谱及统计信道预测。</p>
+      <p>该系列研究将稀疏表征（Sparse Representation）与物理场学习（Physical Field Learning）相结合，探索如何从多模态环境观测中发现关键物理成分，建立复杂无线物理场的紧凑表征。</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      Unified overview of MM-LSCM, RadSplatter / RadCloudSplat, and PC-TGS.
+      Personal homepage: <a href="https://yeehengwang.github.io/">Yiheng Wang</a>.
+    </div>
+  </footer>
+</body>
+</html>

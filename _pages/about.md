@@ -28,6 +28,21 @@ redirect_from:
 
 🚀 Let’s connect and talk about **AI, R&B music, or anything cool!** 😎
 
+# Research Direction
+
+## Multimodal Wireless Physical Field Learning
+
+My research focuses on point-cloud-assisted wireless field learning, Gaussian scatterer modeling, and multimodal statistical channel reconstruction.
+
+I investigate how dense environmental geometry and sparse wireless measurements can be jointly utilized to discover propagation-relevant structures and learn compact representations of wireless physical fields.
+
+A particular focus of my research is incorporating environmental point clouds into wireless field learning beyond conventional spatial initialization.
+
+- [MM-LSCM](https://yeehengwang.github.io/MM-LSCM/) — Point Clouds as a Learning Modality
+- [RadSplatter / RadCloudSplat](https://yeehengwang.github.io/RadCloudSplat/) — Learning Effective Gaussian Scatterers
+- [PC-TGS](https://yeehengwang.github.io/PC-TGS/) — Gaussian Scatterers for Angular-Domain Prediction
+
+[Unified Research Overview](https://yeehengwang.github.io/Point-Cloud-Radio-Fields/)
 
 # 📖 Educations
 - *2024.09 - Present*, Ph.D. in the School of Artificial Intelligence, The Chinese University of Hong Kong, Shenzhen, China.
@@ -44,7 +59,7 @@ redirect_from:
 - *2026.06*: &nbsp;🎉🎉 One paper is accepted by **IEEE Transactions On Wireless Communication**!  
 - *2025.12*: &nbsp;🎉🎉 One paper is accepted by **IEEE INFOCOM 2026**!  
 - *2025.11*: &nbsp;🧩🔬 I joined **Sun Yat-Sen University** <img src="images/SYSU.png" alt="SYSU Shenzhen" width="100"/> based in Shenzhen, China as a Visiting Ph.D. Student!  
-- *2025.11*: &nbsp;🎉🎉 One paper is accepted by **IEEE GLOBECOM 2025**!  
+- *2025.11*: &nbsp;🎉🎉 One paper is accepted by **IEEE Globecom Workshops 2025**!  
 - *2025.05*: &nbsp;🎉🎉 One paper is accepted by **ICML 2025**!
 - *2025.02*: &nbsp;🎉🎉 One paper is accepted by **IEEE Transactions On Wireless Communication**!
 - *2024.05*: &nbsp;🔍💡 I joined **Centre for Frontier AI Research (CFAR), AStar** <img src="images/CFAR.png" alt="AStar CFAR" width="100"/> based in Singapore as a Research Intern!  
@@ -64,14 +79,15 @@ redirect_from:
 
 *Authors:   Ye Xue, **Yiheng Wang**, Xinhua Shao, Qi Yan, Shutao Zhang, Tsung-Hui Chang*
 
-[**Paper Link**](https://arxiv.org/abs/2606.18734v1)|[**Code Link**](https://github.com/chenjiadie/PC-TGS) | [**Project Link**](https://chenjiadie.github.io/PC-TGS/)
+[**Paper Link**](https://arxiv.org/abs/2606.18734)|[**Code Link**](https://github.com/yeehengwang/PC-TGS) | [**Project Link**](https://yeehengwang.github.io/PC-TGS/)
 </div>
 </div>
 
 <div class='paper-box'><div class='paper-box-image'><div><div class="badge">IEEE INFOCOM 2026</div><img src='images/FINAL1.png' alt="sym" width="100%"></div></div>
 <div class='paper-box-text' markdown="1">
 
-**RadCloudSplat: Scatterer-Driven 3D Gaussian Splatting with Point-Cloud Priors for Radiomap Extrapolation**
+**RadCloudSplat: Scatterer-Driven 3D Gaussian Splatting with Point-Cloud Priors for Radiomap Extrapolation**  
+*Formerly RadSplatter. Original preprint: February 18, 2025.*
 
 *Authors:  **Yiheng Wang**, Ye Xue, Shutao Zhang, Hongmiao Fan, Tsung-Hui Chang*
 
@@ -79,7 +95,7 @@ redirect_from:
 </div>
 </div>
 
-<div class='paper-box'><div class='paper-box-image'><div><div class="badge">IEEE GLOBECOM 2025</div><img src='images/GB_RT_NEW.png' alt="sym" width="100%"></div></div>
+<div class='paper-box'><div class='paper-box-image'><div><div class="badge">IEEE Globecom Workshops 2025</div><img src='images/GB_RT_NEW.png' alt="sym" width="100%"></div></div>
 <div class='paper-box-text' markdown="1">
 
 **Multi-Modal Neural Radio Radiance Field for Localized Statistical Channel Modelling**

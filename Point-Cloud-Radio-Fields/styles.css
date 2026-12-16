@@ -1,0 +1,138 @@
+:root {
+  --bg: #f6f3ee;
+  --ink: #1c2430;
+  --muted: #5b6573;
+  --card: #fffdf9;
+  --line: #e2d8cc;
+  --accent: #0f5c6b;
+  --accent-2: #b4532a;
+  --chip: #e7f1f3;
+  --shadow: 0 10px 30px rgba(28, 36, 48, 0.06);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--bg);
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Songti SC", serif;
+  line-height: 1.65;
+}
+a { color: var(--accent); }
+a:hover { color: var(--accent-2); }
+img { max-width: 100%; height: auto; display: block; }
+
+.wrap { width: min(1080px, calc(100% - 32px)); margin: 0 auto; }
+
+header.hero {
+  padding: 36px 0 20px;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(180deg, #fffdf9 0%, #f6f3ee 100%);
+}
+.kicker {
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  color: var(--accent);
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+}
+h1 { font-size: clamp(2rem, 4vw, 3.1rem); line-height: 1.15; margin: 10px 0 8px; }
+.subtitle { font-size: 1.25rem; color: #314154; margin: 0 0 8px; }
+.tagline { color: var(--muted); margin: 0 0 18px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+.chip {
+  background: var(--chip);
+  color: #164854;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 0.86rem;
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+}
+nav.toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  font-size: 0.95rem;
+}
+nav.toc a { text-decoration: none; }
+
+section { padding: 42px 0 8px; }
+h2 { font-size: 1.7rem; margin: 0 0 14px; }
+h3 { font-size: 1.2rem; margin: 22px 0 8px; }
+p, li { font-size: 1.02rem; }
+.lead { font-size: 1.08rem; }
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 22px;
+}
+.card, .panel, table, .formula, .faq details {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+}
+.card { padding: 18px; }
+.card h3 { margin-top: 0; }
+.card .meta { color: var(--muted); font-size: 0.92rem; }
+.links { display: flex; gap: 12px; flex-wrap: wrap; font-family: "Avenir Next", "Segoe UI", sans-serif; }
+
+.figure {
+  margin: 18px 0;
+  padding: 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.figure figcaption { color: var(--muted); margin-top: 10px; font-size: 0.95rem; }
+.flow {
+  display: grid;
+  gap: 10px;
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+}
+.flow-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.box {
+  border: 1px solid #c9d7db;
+  background: #f3f8f9;
+  border-radius: 10px;
+  padding: 12px;
+  text-align: center;
+}
+.box.alt { background: #f8efe9; border-color: #e4cfc3; }
+.arrow { text-align: center; color: var(--muted); }
+
+table { width: 100%; border-collapse: collapse; overflow: hidden; margin: 14px 0 8px; }
+th, td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+th { background: #eef4f5; font-family: "Avenir Next", "Segoe UI", sans-serif; font-size: 0.9rem; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.note { color: var(--muted); font-size: 0.92rem; }
+
+.formula {
+  padding: 16px 18px;
+  margin: 14px 0;
+  font-family: "Iowan Old Style", Palatino, serif;
+}
+.formula code { font-size: 1.05rem; }
+
+.faq details { padding: 12px 16px; margin: 10px 0; }
+.faq summary { cursor: pointer; font-weight: 600; }
+.zh {
+  background: #fff;
+  border-top: 1px solid var(--line);
+  margin-top: 36px;
+  padding: 28px 0 48px;
+}
+footer {
+  padding: 24px 0 40px;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+@media (max-width: 860px) {
+  .cards, .flow-row { grid-template-columns: 1fr; }
+  h1 { font-size: 2rem; }
+}
