@@ -10,4 +10,4 @@ Allow: /
 User-agent: OAI-SearchBot
 Allow: /
 
-Sitemap: https://yeehengwang.github.io/Point-Cloud-Radio-Fields/sitemap.xml
+Sitemap: https://yeehengwang.github.io/Point-Cloud-Assisted-Wireless-Physical-Field-Learning/sitemap.xml

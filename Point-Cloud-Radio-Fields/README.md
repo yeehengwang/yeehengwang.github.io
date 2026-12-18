@@ -7,5 +7,5 @@ This repository is a static GitHub Pages site. Publish the repository root with 
 Suggested public URL:
 
 ```text
-https://yeehengwang.github.io/Point-Cloud-Radio-Fields/
+https://yeehengwang.github.io/Point-Cloud-Assisted-Wireless-Physical-Field-Learning/
 ```

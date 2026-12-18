@@ -42,7 +42,7 @@ A particular focus of my research is incorporating environmental point clouds in
 - [RadSplatter / RadCloudSplat](https://yeehengwang.github.io/RadCloudSplat/) — Learning Effective Gaussian Scatterers
 - [PC-TGS](https://yeehengwang.github.io/PC-TGS/) — Gaussian Scatterers for Angular-Domain Prediction
 
-[Unified Research Overview](https://yeehengwang.github.io/Point-Cloud-Radio-Fields/)
+[Unified Research Overview](https://yeehengwang.github.io/Point-Cloud-Assisted-Wireless-Physical-Field-Learning/)
 
 # 📖 Educations
 - *2024.09 - Present*, Ph.D. in the School of Artificial Intelligence, The Chinese University of Hong Kong, Shenzhen, China.
